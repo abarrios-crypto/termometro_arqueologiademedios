@@ -258,46 +258,54 @@
     let auth = null;
     let appId = typeof __app_id !== 'undefined' ? __app_id : 'arqueologia-medios-app';
 
-    async function initFirebase() {
-      try {
-        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-          const firebaseConfig = JSON.parse(__firebase_config);
-          const app = initializeApp(firebaseConfig);
-          auth = getAuth(app);
-          db = getFirestore(app);
+async function initFirebase() {
+  try {
+    let firebaseConfig;
+    
+    if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+      firebaseConfig = JSON.parse(__firebase_config);
+    } else {
+      // Credenciales de Firebase proporcionadas por el usuario para ejecución independiente
+      firebaseConfig = {
+        apiKey: "AIzaSyBcfSxGz9V0TOGhZsMBn1-ZBQM9lGHu32U",
+        authDomain: "termometro-arqueologia.firebaseapp.com",
+        projectId: "termometro-arqueologia",
+        storageBucket: "termometro-arqueologia.firebasestorage.app",
+        messagingSenderId: "657034305240",
+        appId: "1:657034305240:web:fd340cd221832672a2c1ad",
+        measurementId: "G-HTEV78YWXG"
+      };
+    }
 
-          // Authenticate FIRST before queries (Rule 3)
-          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-            await signInWithCustomToken(auth, __initial_auth_token);
-          } else {
-            await signInAnonymously(auth);
-          }
+    const app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getFirestore(app);
 
-          onAuthStateChanged(auth, (user) => {
-            if (user) {
-              state.firebaseConnected = true;
-              updateConnectionBadge();
-              // Subscribe immediately to real-time updates
-              setupRealtimeDatabaseListener();
-            } else {
-              state.firebaseConnected = false;
-              updateConnectionBadge();
-            }
-          });
-        } else {
-          // Fallback to offline demo mode
-          console.warn("Firebase config not found. Running in Offline Simulator mode.");
-          state.firebaseConnected = false;
-          updateConnectionBadge();
-          generateSimulatedClassData(state.simulationSize);
-        }
-      } catch (err) {
-        console.error("Firebase Initialization Failed: ", err);
+    // Autenticar primero antes de realizar consultas
+    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+      await signInWithCustomToken(auth, __initial_auth_token);
+    } else {
+      await signInAnonymously(auth);
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        state.firebaseConnected = true;
+        updateConnectionBadge();
+        // Escucha de cambios en tiempo real activa
+        setupRealtimeDatabaseListener();
+      } else {
         state.firebaseConnected = false;
         updateConnectionBadge();
-        generateSimulatedClassData(state.simulationSize);
       }
-    }
+    });
+  } catch (err) {
+    console.error("Firebase Initialization Failed: ", err);
+    state.firebaseConnected = false;
+    updateConnectionBadge();
+    generateSimulatedClassData(state.simulationSize);
+  }
+}
 
     // Subscribe to Firestore (Rule 1: Path /artifacts/{appId}/public/data/responses)
     function setupRealtimeDatabaseListener() {
