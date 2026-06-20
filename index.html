@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Termómetro de Conocimiento - Arqueología de Medios</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Outfit for a premium tech-academic feeling -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons for high fidelity visuals -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          animation: {
+            'pulse-soft': 'pulseSoft 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'bounce-subtle': 'bounceSubtle 1.5s ease-in-out infinite',
+            'fade-in-up': 'fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          },
+          keyframes: {
+            pulseSoft: {
+              '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+              '50%': { opacity: '.85', transform: 'scale(1.015)' },
+            },
+            bounceSubtle: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-4px)' },
+            },
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(12px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    /* Premium custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    
+    .glassmorphism {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .custom-gradient-border {
+      position: relative;
+    }
+    .custom-gradient-border::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(to bottom right, rgba(99, 102, 241, 0.4), rgba(168, 85, 247, 0.2));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-indigo-500 selection:text-white overflow-x-hidden antialiased">
+
+  <div class="min-h-screen flex flex-col justify-between">
+    
+    <!-- HEADER -->
+    <header class="border-b border-slate-800/80 bg-slate-900/40 backdrop-blur-md sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-3 justify-between w-full sm:w-auto">
+          <div class="flex items-center gap-3">
+            <div class="p-2.5 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl shadow-lg shadow-indigo-500/10">
+              <i data-lucide="compass" class="w-6 h-6 text-white animate-pulse-soft"></i>
+            </div>
+            <div>
+              <h1 class="font-display font-extrabold text-xl sm:text-2xl bg-gradient-to-r from-white via-slate-200 to-indigo-400 bg-clip-text text-transparent tracking-tight">
+                Arqueología de Medios
+              </h1>
+              <p class="text-xs text-slate-400">Termómetro de Conocimiento & Autoevaluación Anónima</p>
+            </div>
+          </div>
+          
+          <!-- Cloud Connection Status Badge (Mobile) -->
+          <div id="conn-status-mobile" class="sm:hidden"></div>
+        </div>
+
+        <!-- Connection Badge (Desktop) and Navigation Toggle -->
+        <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+          <div id="conn-status-desktop" class="hidden sm:block"></div>
+
+          <!-- Toggle View Mode Buttons -->
+          <div class="flex bg-slate-950/80 p-1 rounded-xl border border-slate-800/60 w-full sm:w-auto">
+            <button
+              id="btn-student-view"
+              onclick="setViewMode('student')"
+              class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold tracking-wide transition-all bg-gradient-to-r from-indigo-600 to-indigo-700 text-white shadow-lg shadow-indigo-500/15"
+            >
+              <i data-lucide="user" class="w-4 h-4"></i>
+              Vista Estudiante
+            </button>
+            <button
+              id="btn-teacher-view"
+              onclick="setViewMode('teacher')"
+              class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold tracking-wide transition-all text-slate-400 hover:text-white hover:bg-slate-900"
+            >
+              <i data-lucide="presentation" class="w-4 h-4"></i>
+              Proyección Aula
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8" id="main-content">
+      <!-- Dynamic content will be rendered here -->
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800/80 bg-slate-950 py-6 text-center text-xs text-slate-500 mt-12">
+      <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+        <p>© 2026 Arqueología de Medios. Creado para la actividad interactiva de Adriana.</p>
+        <div class="flex gap-4">
+          <span class="hover:text-slate-300 transition-colors">Termómetro de Autoevaluación</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Firebase Scripts Configured via ESM with robust fallback -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Data definition
+    const CONCEPTS = [
+      {
+        id: 'web1',
+        block: 1,
+        blockName: 'Eras de la Evolución Tecnológica',
+        title: 'Web 1.0 (Internet de solo lectura)',
+        desc: 'Páginas web estáticas, enciclopedias digitales fijas y blogs de consulta tradicionales sin interacción directa ni creación de contenido por parte del usuario.',
+        icon: 'book-open'
+      },
+      {
+        id: 'web2',
+        block: 1,
+        blockName: 'Eras de la Evolución Tecnológica',
+        title: 'Web 2.0 (Web social y colaborativa)',
+        desc: 'Plataformas interactivas y redes sociales donde cualquier usuario puede crear, editar, comentar y compartir contenidos de forma abierta y bidireccional.',
+        icon: 'users'
+      },
+      {
+        id: 'web3',
+        block: 1,
+        blockName: 'Eras de la Evolución Tecnológica',
+        title: 'Web 3.0 / Era Algorítmica (Frontera actual)',
+        desc: 'Redes inteligentes y semánticas que procesan datos en tiempo real mediante IA, generando contenido automatizado, conexiones descentralizadas e interfaces ultra-personalizadas.',
+        icon: 'cpu'
+      },
+      {
+        id: 'radio_tv',
+        block: 2,
+        blockName: 'Medios y Recursos Clave',
+        title: 'Principios de Radio y TV Educativa',
+        desc: 'Estructuración de guiones técnicos precisos y narrativas audiovisuales de alta capacidad de síntesis para medios educativos unidireccionales clásicos.',
+        icon: 'radio'
+      },
+      {
+        id: 'foros_chats',
+        block: 2,
+        blockName: 'Medios y Recursos Clave',
+        title: 'Foros de Discusión y Chats Académicos',
+        desc: 'Espacios virtuales diseñados estructuradamente para fomentar el debate asincrónico, la argumentación escrita formal y la construcción reflexiva de ideas.',
+        icon: 'message-square'
+      },
+      {
+        id: 'wikis',
+        block: 2,
+        blockName: 'Medios y Recursos Clave',
+        title: 'Wikis Escolares',
+        desc: 'Herramientas digitales basadas primordialmente en texto para la construcción de conocimiento colaborativo, masivo y simétrico sobre temas de estudio.',
+        icon: 'file-text'
+      },
+      {
+        id: 'webquests',
+        block: 2,
+        blockName: 'Medios y Recursos Clave',
+        title: 'Webquests',
+        desc: 'Estrategias metodológicas estructuradas paso a paso (introducción, tarea, proceso, recursos) destinadas a orientar de forma reflexiva la investigación guiada en internet.',
+        icon: 'compass'
+      },
+      {
+        id: 'prompts',
+        block: 2,
+        blockName: 'Medios y Recursos Clave',
+        title: 'Ingeniería de Prompts (IA)',
+        desc: 'El diseño, redacción e instrucción detallada de comandos específicos (definiendo roles, contextos, limitaciones y formatos) para interactuar óptimamente con un asistente de Inteligencia Artificial.',
+        icon: 'sparkles'
+      }
+    ];
+
+    const OPTIONS = [
+      { key: 'A', label: 'No sabía que existía', color: 'rose', badge: '🔴 Opción A' },
+      { key: 'B', label: 'Sabía que existía, pero no qué era o en qué consistía', color: 'amber', badge: '🟡 Opción B' },
+      { key: 'C', label: 'Sabía de su existencia y la(s) he usado', color: 'emerald', badge: '🟢 Opción C' }
+    ];
+
+    // Global application State
+    let state = {
+      viewMode: 'student', // 'student' | 'teacher'
+      responses: {}, // { conceptId: optionKey }
+      isSubmitted: false,
+      activeConceptIndex: 0,
+      
+      // Cloud/Firebase stats
+      firebaseConnected: false,
+      onlineSubmissions: [], // Real database responses fetched
+      
+      // Local Demo Sandbox stats (when Firebase is disconnected/unavailable)
+      simulationSize: 30,
+      simulatedData: [],
+      
+      copyStatus: false,
+      customAlertMessage: null
+    };
+
+    // Firebase Initialization & Strict Rule Implementation
+    let db = null;
+    let auth = null;
+    let appId = typeof __app_id !== 'undefined' ? __app_id : 'arqueologia-medios-app';
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          // Authenticate FIRST before queries (Rule 3)
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          onAuthStateChanged(auth, (user) => {
+            if (user) {
+              state.firebaseConnected = true;
+              updateConnectionBadge();
+              // Subscribe immediately to real-time updates
+              setupRealtimeDatabaseListener();
+            } else {
+              state.firebaseConnected = false;
+              updateConnectionBadge();
+            }
+          });
+        } else {
+          // Fallback to offline demo mode
+          console.warn("Firebase config not found. Running in Offline Simulator mode.");
+          state.firebaseConnected = false;
+          updateConnectionBadge();
+          generateSimulatedClassData(state.simulationSize);
+        }
+      } catch (err) {
+        console.error("Firebase Initialization Failed: ", err);
+        state.firebaseConnected = false;
+        updateConnectionBadge();
+        generateSimulatedClassData(state.simulationSize);
+      }
+    }
+
+    // Subscribe to Firestore (Rule 1: Path /artifacts/{appId}/public/data/responses)
+    function setupRealtimeDatabaseListener() {
+      if (!db || !state.firebaseConnected) return;
+
+      const responsesCollectionRef = collection(db, 'artifacts', appId, 'public', 'data', 'responses');
+
+      // Setup live snapshot listener (Rule 2: No complex filters to bypass indexing errors)
+      onSnapshot(responsesCollectionRef, (snapshot) => {
+        const documents = [];
+        snapshot.forEach((doc) => {
+          documents.push(doc.data());
+        });
+        state.onlineSubmissions = documents;
+        
+        if (state.viewMode === 'teacher') {
+          render();
+        }
+      }, (error) => {
+        console.error("Firestore live synchronization failed: ", error);
+      });
+    }
+
+    // Write survey to Firestore safely
+    async function sendResponsesToFirestore() {
+      if (!state.firebaseConnected || !db) {
+        // If local demo, we simulate putting it into our local list
+        state.onlineSubmissions.push({ responses: { ...state.responses }, timestamp: new Date() });
+        return;
+      }
+
+      try {
+        const responsesCollectionRef = collection(db, 'artifacts', appId, 'public', 'data', 'responses');
+        await addDoc(responsesCollectionRef, {
+          responses: state.responses,
+          timestamp: serverTimestamp()
+        });
+      } catch (err) {
+        console.error("Failed to submit responses to cloud: ", err);
+        showCustomAlert("No se pudo subir la respuesta a la nube, pero se guardará localmente.");
+      }
+    }
+
+    // Render Cloud connection indicator
+    function updateConnectionBadge() {
+      const badgeHTML = state.firebaseConnected 
+        ? `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-sm">
+             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+             Nube Activa (Tiempo Real)
+           </span>`
+        : `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-sm" title="Usando simulación de datos local">
+             <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+             Modo Simulador Local
+           </span>`;
+
+      const desktopBadge = document.getElementById('conn-status-desktop');
+      const mobileBadge = document.getElementById('conn-status-mobile');
+      if (desktopBadge) desktopBadge.innerHTML = badgeHTML;
+      if (mobileBadge) mobileBadge.innerHTML = badgeHTML;
+    }
+
+    // Simulate fallback data when Firebase is not connected
+    function generateSimulatedClassData(size) {
+      const simulatedVotes = [];
+      for (let i = 0; i < size; i++) {
+        let submissionResponses = {};
+        CONCEPTS.forEach(concept => {
+          let rand = Math.random();
+          let choice = 'B';
+          let weightA = 0.25, weightB = 0.45, weightC = 0.30;
+          
+          if (concept.id === 'prompts') { weightA = 0.15; weightB = 0.35; weightC = 0.50; }
+          if (concept.id === 'webquests') { weightA = 0.50; weightB = 0.35; weightC = 0.15; }
+          if (concept.id === 'web2') { weightA = 0.05; weightB = 0.20; weightC = 0.75; }
+
+          if (rand < weightA) choice = 'A';
+          else if (rand < weightA + weightB) choice = 'B';
+          else choice = 'C';
+
+          submissionResponses[concept.id] = choice;
+        });
+        simulatedVotes.push({ responses: submissionResponses });
+      }
+      state.onlineSubmissions = simulatedVotes;
+    }
+
+    // Custom non-blocking modal alert
+    function showCustomAlert(message) {
+      state.customAlertMessage = message;
+      renderAlertModal();
+    }
+
+    function closeCustomAlert() {
+      state.customAlertMessage = null;
+      const modal = document.getElementById('custom-alert-modal');
+      if (modal) {
+        modal.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => modal.remove(), 300);
+      }
+    }
+
+    // Student stats computations
+    function getStudentStats() {
+      const total = CONCEPTS.length;
+      const counts = { A: 0, B: 0, C: 0 };
+      
+      Object.values(state.responses).forEach(val => {
+        counts[val]++;
+      });
+
+      const pctA = Math.round((counts.A / total) * 100) || 0;
+      const pctB = Math.round((counts.B / total) * 100) || 0;
+      const pctC = Math.round((counts.C / total) * 100) || 0;
+
+      let archetype = {
+        title: 'Explorador del Pasado Analógico',
+        desc: 'Tienes un gran viaje por delante. Tu punto de partida demuestra que estás listo para asimilar de forma crítica cómo el software moderno heredó estructuras clásicas.',
+        color: 'from-rose-500 to-amber-500',
+        badge: 'Nivel: Explorador Inicial'
+      };
+
+      if (pctC > 50) {
+        archetype = {
+          title: 'Arquitecto del Ecosistema Algorítmico',
+          desc: 'Posees una sólida base interactiva y práctica. Tu reto en el debate es analizar de forma arqueológica por qué ciertas tecnologías son vitales antes de discutir su uso mecánico.',
+          color: 'from-emerald-500 to-cyan-500',
+          badge: 'Nivel: Arquitecto Tecnológico'
+        };
+      } else if (pctB > pctA && pctB > pctC) {
+        archetype = {
+          title: 'Navegante de la Transición Digital',
+          desc: 'Conoces los conceptos y el mapa general, pero necesitas consolidar su aplicación empírica. ¡El debate te ayudará a conectar la teoría con la praxis interactiva!',
+          color: 'from-amber-500 to-emerald-500',
+          badge: 'Nivel: Navegante de Transición'
+        };
+      }
+
+      return { counts, pctA, pctB, pctC, archetype };
+    }
+
+    // Calculate aggregated stats from Cloud/Local submissions
+    function getMacroStats() {
+      const totalDocs = state.onlineSubmissions.length;
+      if (totalDocs === 0) return { pctA: 0, pctB: 0, pctC: 0, total: 0 };
+
+      let totalA = 0, totalB = 0, totalC = 0;
+      state.onlineSubmissions.forEach(sub => {
+        Object.values(sub.responses).forEach(answer => {
+          if (answer === 'A') totalA++;
+          else if (answer === 'B') totalB++;
+          else if (answer === 'C') totalC++;
+        });
+      });
+
+      const grandTotal = totalA + totalB + totalC || 1;
+      return {
+        pctA: Math.round((totalA / grandTotal) * 100),
+        pctB: Math.round((totalB / grandTotal) * 100),
+        pctC: Math.round((totalC / grandTotal) * 100),
+        total: totalDocs
+      };
+    }
+
+    // Calculate votes distribution per concept for the dashboard
+    function getConceptVotes(conceptId) {
+      let countA = 0, countB = 0, countC = 0;
+      state.onlineSubmissions.forEach(sub => {
+        const ans = sub.responses[conceptId];
+        if (ans === 'A') countA++;
+        else if (ans === 'B') countB++;
+        else if (ans === 'C') countC++;
+      });
+      return { A: countA, B: countB, C: countC };
+    }
+
+    // Copy to Clipboard utility (Fully Anonymous)
+    function copyResults() {
+      const stats = getStudentStats();
+      let textResult = `📊 TERMÓMETRO DE CONOCIMIENTO (AUTOEVALUACIÓN ANÓNIMA)\n\n`;
+      
+      CONCEPTS.forEach((c, index) => {
+        const resp = state.responses[c.id];
+        const respLabel = OPTIONS.find(o => o.key === resp)?.label || 'Sin responder';
+        textResult += `${index + 1}. ${c.title} -> [Opción ${resp || '-'}] ${respLabel}\n`;
+      });
+      
+      textResult += `\nDiagnóstico: ${stats.archetype.title} (${stats.archetype.badge})\n🔴 Opción A: ${stats.pctA}% | 🟡 Opción B: ${stats.pctB}% | 🟢 Opción C: ${stats.pctC}%\n¡Listo para debatir!`;
+      
+      const tempTextArea = document.createElement('textarea');
+      tempTextArea.value = textResult;
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempTextArea);
+      
+      state.copyStatus = true;
+      render();
+      
+      setTimeout(() => {
+        state.copyStatus = false;
+        render();
+      }, 2500);
+    }
+
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      
+      const btnStudent = document.getElementById('btn-student-view');
+      const btnTeacher = document.getElementById('btn-teacher-view');
+      
+      if (mode === 'student') {
+        btnStudent.className = "flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold tracking-wide transition-all bg-gradient-to-r from-indigo-600 to-indigo-700 text-white shadow-lg shadow-indigo-500/15";
+        btnTeacher.className = "flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold tracking-wide transition-all text-slate-400 hover:text-white hover:bg-slate-900";
+      } else {
+        btnStudent.className = "flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold tracking-wide transition-all text-slate-400 hover:text-white hover:bg-slate-900";
+        btnTeacher.className = "flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold tracking-wide transition-all bg-gradient-to-r from-purple-600 to-purple-700 text-white shadow-lg shadow-purple-500/15";
+      }
+      
+      render();
+    }
+
+    function selectOption(conceptId, optionKey) {
+      state.responses[conceptId] = optionKey;
+      render();
+    }
+
+    function prevQuestion() {
+      if (state.activeConceptIndex > 0) {
+        state.activeConceptIndex--;
+        render();
+      }
+    }
+
+    function nextQuestion() {
+      if (state.activeConceptIndex < CONCEPTS.length - 1) {
+        state.activeConceptIndex++;
+        render();
+      }
+    }
+
+    async function submitStudent() {
+      state.isSubmitted = true;
+      render();
+      await sendResponsesToFirestore();
+    }
+
+    function resetStudent() {
+      state.responses = {};
+      state.isSubmitted = false;
+      state.activeConceptIndex = 0;
+      render();
+    }
+
+    function handleRangeChange(value) {
+      state.simulationSize = Number(value);
+      generateSimulatedClassData(state.simulationSize);
+      render();
+    }
+
+    function regenerateTeacherData() {
+      generateSimulatedClassData(state.simulationSize);
+      render();
+    }
+
+
+    function render() {
+      const container = document.getElementById('main-content');
+      
+      if (state.viewMode === 'student') {
+        container.innerHTML = renderStudentView();
+      } else {
+        container.innerHTML = renderTeacherView();
+      }
+      
+      // Reinstate Lucide icons
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderStudentView() {
+      if (!state.isSubmitted) {
+        // Concept question layout (Now 100% anonymous)
+        const currentConcept = CONCEPTS[state.activeConceptIndex];
+        const progressPercent = Math.round(((state.activeConceptIndex + 1) / CONCEPTS.length) * 100);
+        const selectedResponse = state.responses[currentConcept.id] || null;
+        const totalAnswered = Object.keys(state.responses).length;
+        const isAllAnswered = totalAnswered === CONCEPTS.length;
+
+        return `
+          <div class="max-w-3xl mx-auto space-y-8 animate-fade-in-up">
+            
+            <!-- Intro educational Card -->
+            <div class="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-2xl glassmorphism custom-gradient-border">
+              <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-500/5 rounded-full blur-3xl -z-10"></div>
+              <div class="flex items-start gap-4">
+                <div class="hidden sm:flex p-3 bg-amber-500/10 rounded-xl text-amber-400">
+                  <i data-lucide="clock" class="w-6 h-6"></i>
+                </div>
+                <div class="space-y-3 w-full">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wider bg-indigo-500/10 text-indigo-400 uppercase border border-indigo-500/20">
+                    🧠 Autoevaluación Anónima
+                  </span>
+                  <h2 class="text-xl sm:text-2xl font-display font-bold text-white">Instrucción para el Alumno:</h2>
+                  <p class="text-slate-300 text-sm leading-relaxed sm:text-base">
+                    Antes de abrir el debate, tómate 3 minutos para medir de manera honesta tu punto de partida técnico. Selecciona la opción que mejor describa tu experiencia previa con cada concepto de nuestra Arqueología de Medios. **Tus respuestas son totalmente confidenciales y anónimas**.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Question Wizard Card -->
+            <div class="bg-slate-900/70 border border-slate-800/80 rounded-2xl shadow-2xl overflow-hidden glassmorphism">
+              
+              <!-- Block identification bar -->
+              <div class="bg-slate-950 px-6 py-4 border-b border-slate-800/80 flex justify-between items-center flex-wrap gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-semibold uppercase px-2.5 py-1 rounded bg-slate-800 text-slate-400 border border-slate-700/50">
+                    Bloque ${currentConcept.block}
+                  </span>
+                  <span class="text-xs text-indigo-400 font-semibold tracking-wider">
+                    ${currentConcept.blockName}
+                  </span>
+                </div>
+                <span class="text-xs text-slate-400 font-medium">
+                  Concepto ${state.activeConceptIndex + 1} de ${CONCEPTS.length}
+                </span>
+              </div>
+
+              <!-- Sleek Progress Bar -->
+              <div class="w-full bg-slate-950 h-1">
+                <div 
+                  class="bg-gradient-to-r from-indigo-500 to-purple-600 h-1 transition-all duration-300"
+                  style="width: ${progressPercent}%"
+                ></div>
+              </div>
+
+              <!-- Main question prompt layout -->
+              <div class="p-6 sm:p-8 space-y-6">
+                <div class="space-y-3">
+                  <div class="flex items-center gap-3">
+                    <div class="p-2 bg-indigo-500/10 rounded-lg text-indigo-400">
+                      <i data-lucide="${currentConcept.icon}" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-display font-bold text-white">
+                      ${currentConcept.title}
+                    </h3>
+                  </div>
+                  <p class="text-slate-400 text-sm sm:text-base leading-relaxed pl-1">
+                    ${currentConcept.desc}
+                  </p>
+                </div>
+
+                <!-- Three assessment buttons -->
+                <div class="space-y-3 pt-2">
+                  ${OPTIONS.map(opt => {
+                    const isSelected = selectedResponse === opt.key;
+                    let borderClass = 'border-slate-800 hover:border-slate-700 hover:bg-slate-800/30';
+                    let bgAccent = '';
+                    
+                    if (isSelected) {
+                      if (opt.key === 'A') {
+                        borderClass = 'border-rose-500 ring-1 ring-rose-500/20';
+                        bgAccent = 'bg-rose-500/10';
+                      } else if (opt.key === 'B') {
+                        borderClass = 'border-amber-500 ring-1 ring-amber-500/20';
+                        bgAccent = 'bg-amber-500/10';
+                      } else {
+                        borderClass = 'border-emerald-500 ring-1 ring-emerald-500/20';
+                        bgAccent = 'bg-emerald-500/10';
+                      }
+                    }
+
+                    return `
+                      <button
+                        onclick="selectOption('${currentConcept.id}', '${opt.key}')"
+                        class="w-full text-left flex items-center justify-between p-4 rounded-xl border transition-all duration-200 ${borderClass} ${bgAccent}"
+                      >
+                        <div class="flex items-center gap-3">
+                          <span class="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+                            opt.key === 'A' ? 'bg-rose-500/20 text-rose-400' :
+                            opt.key === 'B' ? 'bg-amber-500/20 text-amber-400' :
+                            'bg-emerald-500/20 text-emerald-400'
+                          }">
+                            ${opt.key}
+                          </span>
+                          <span class="text-sm font-medium text-slate-200">${opt.label}</span>
+                        </div>
+                        <div class="w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center ${
+                          isSelected ? (
+                            opt.key === 'A' ? 'bg-rose-500 border-rose-500' : 
+                            opt.key === 'B' ? 'bg-amber-500 border-amber-500' : 
+                            'bg-emerald-500 border-emerald-500'
+                          ) : ''
+                        }">
+                          ${isSelected ? '<i data-lucide="check" class="w-3 h-3 text-slate-950 stroke-[3]"></i>' : ''}
+                        </div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- Navigation footer -->
+              <div class="bg-slate-950 px-6 py-4 border-t border-slate-800/80 flex justify-between items-center">
+                <button
+                  onclick="prevQuestion()"
+                  ${state.activeConceptIndex === 0 ? 'disabled' : ''}
+                  class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm text-slate-400 hover:text-white transition-colors disabled:opacity-40 disabled:pointer-events-none"
+                >
+                  <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                  Atrás
+                </button>
+
+                ${state.activeConceptIndex < CONCEPTS.length - 1 ? `
+                  <button
+                    onclick="nextQuestion()"
+                    ${!selectedResponse ? 'disabled' : ''}
+                    class="flex items-center gap-2 px-5 py-2 rounded-lg text-sm bg-slate-800 hover:bg-slate-700 text-white transition-colors disabled:opacity-40 disabled:pointer-events-none"
+                  >
+                    Siguiente
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                ` : `
+                  <button
+                    onclick="submitStudent()"
+                    ${!isAllAnswered ? 'disabled' : ''}
+                    class="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold transition-all shadow-lg shadow-emerald-500/10 disabled:opacity-40 disabled:pointer-events-none animate-pulse-soft"
+                  >
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    Enviar Respuestas
+                  </button>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        // Submitted state / Results calculations dashboard
+        const stats = getStudentStats();
+        
+        return `
+          <div class="max-w-3xl mx-auto space-y-8 animate-fade-in-up">
+            <div class="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-2xl glassmorphism text-center space-y-6">
+              <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl -z-10"></div>
+              <div class="absolute bottom-0 left-0 w-64 h-64 bg-indigo-500/5 rounded-full blur-3xl -z-10"></div>
+              
+              <div class="mx-auto w-16 h-16 bg-emerald-500/10 rounded-full flex items-center justify-center text-emerald-400 animate-bounce-subtle">
+                <i data-lucide="badge-check" class="w-10 h-10"></i>
+              </div>
+
+              <div class="space-y-2">
+                <h2 class="text-2xl sm:text-3xl font-display font-extrabold text-white">
+                  ¡Respuestas Guardadas con Éxito!
+                </h2>
+                <p class="text-slate-400 text-sm max-w-lg mx-auto">
+                  Tu participación ha sido enviada de forma totalmente anónima al termómetro del aula. Aquí tienes tu huella de conocimiento previa al debate.
+                </p>
+              </div>
+
+              <!-- Visual Thermometer Bar representing proportions -->
+              <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800/80 space-y-4">
+                <h4 class="text-xs font-semibold uppercase text-slate-400 tracking-wider">Tu Distribución de Conocimiento</h4>
+                <div class="h-6 w-full rounded-full bg-slate-900 overflow-hidden flex border border-slate-800">
+                  ${stats.pctA > 0 ? `
+                    <div 
+                      style="width: ${stats.pctA}%" 
+                      class="bg-gradient-to-r from-rose-600 to-rose-500 h-full flex items-center justify-center text-[10px] font-black text-white"
+                      title="Opción A: ${stats.pctA}%"
+                    >
+                      ${stats.pctA}%
+                    </div>
+                  ` : ''}
+                  ${stats.pctB > 0 ? `
+                    <div 
+                      style="width: ${stats.pctB}%" 
+                      class="bg-gradient-to-r from-amber-500 to-amber-400 h-full flex items-center justify-center text-[10px] font-black text-slate-950"
+                      title="Opción B: ${stats.pctB}%"
+                    >
+                      ${stats.pctB}%
+                    </div>
+                  ` : ''}
+                  ${stats.pctC > 0 ? `
+                    <div 
+                      style="width: ${stats.pctC}%" 
+                      class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full flex items-center justify-center text-[10px] font-black text-slate-950"
+                      title="Opción C: ${stats.pctC}%"
+                    >
+                      ${stats.pctC}%
+                    </div>
+                  ` : ''}
+                </div>
+
+                <!-- Legends descriptions -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 text-xs">
+                  <div class="flex items-center gap-2 justify-center">
+                    <span class="w-3 h-3 rounded bg-rose-500"></span>
+                    <span class="text-slate-300">A: No sabía que existía (${stats.counts.A})</span>
+                  </div>
+                  <div class="flex items-center gap-2 justify-center">
+                    <span class="w-3 h-3 rounded bg-amber-500"></span>
+                    <span class="text-slate-300">B: Sabía que existía, no qué era (${stats.counts.B})</span>
+                  </div>
+                  <div class="flex items-center gap-2 justify-center">
+                    <span class="w-3 h-3 rounded bg-emerald-500"></span>
+                    <span class="text-slate-300">C: Lo sabía y lo he usado (${stats.counts.C})</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Diagnostic Archetype Card -->
+              <div class="p-6 rounded-2xl bg-gradient-to-br ${stats.archetype.color} text-slate-950 text-left space-y-2">
+                <span class="inline-block bg-white/35 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">
+                  ${stats.archetype.badge}
+                </span>
+                <h3 class="font-display font-black text-xl">${stats.archetype.title}</h3>
+                <p class="text-slate-900 text-sm font-medium leading-relaxed">
+                  ${stats.archetype.desc}
+                </p>
+              </div>
+
+              <!-- Action button bars -->
+              <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <button
+                  onclick="copyResults()"
+                  class="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm transition-all"
+                >
+                  <i data-lucide="${state.copyStatus ? 'check' : 'copy'}" class="${state.copyStatus ? 'text-emerald-400 animate-bounce' : ''}"></i>
+                  <span>${state.copyStatus ? '¡Resultados Copiados!' : 'Copiar Resultados'}</span>
+                </button>
+                <button
+                  onclick="resetStudent()"
+                  class="flex-shrink-0 flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-slate-800 hover:bg-slate-900 text-slate-400 hover:text-white transition-all text-sm"
+                >
+                  <i data-lucide="rotate-ccw"></i>
+                  <span>Reiniciar Test</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderTeacherView() {
+      const macro = getMacroStats();
+      
+      return `
+        <div class="space-y-8 animate-fade-in-up">
+          
+          <!-- Intro & classroom controls header -->
+          <div class="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-2xl glassmorphism custom-gradient-border">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-purple-500/5 rounded-full blur-3xl -z-10"></div>
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div class="space-y-2 max-w-xl">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wider bg-purple-500/10 text-purple-400 uppercase border border-purple-500/20">
+                  📊 Proyección de Resultados de Aula
+                </span>
+                <h2 class="text-2xl font-display font-extrabold text-white">Resultados Agregados (Semaforización Anónima)</h2>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                  Proyecta esta vista ante la clase. El gráfico muestra la distribución acumulada del conocimiento del grupo en tiempo real. **Ningún nombre es mostrado**, garantizando un entorno de confianza.
+                </p>
+              </div>
+
+              <!-- Live Database status or local simulator slider -->
+              ${!state.firebaseConnected ? `
+                <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 flex items-center gap-4 flex-wrap">
+                  <div class="space-y-1">
+                    <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">Alumnos (Demo)</label>
+                    <div class="flex items-center gap-2">
+                      <input 
+                        type="range" 
+                        min="5" 
+                        max="60" 
+                        value="${state.simulationSize}" 
+                        oninput="handleRangeChange(this.value)"
+                        class="accent-indigo-500 cursor-pointer h-1 bg-slate-800 rounded-lg appearance-none"
+                      />
+                      <span class="text-sm font-bold text-indigo-400">${state.simulationSize}</span>
+                    </div>
+                  </div>
+                  <button 
+                    onclick="regenerateTeacherData()"
+                    class="p-2 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 rounded-lg text-xs font-bold transition-all border border-indigo-500/20"
+                    title="Regenerar datos"
+                  >
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              ` : `
+                <div class="p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-center">
+                  <span class="block text-xs font-semibold text-slate-400 uppercase tracking-wide">Respuestas Recibidas</span>
+                  <span class="text-3xl font-display font-black text-emerald-400">${macro.total}</span>
+                  <span class="block text-[10px] text-slate-500 mt-1">Conectado en vivo</span>
+                </div>
+              `}
+            </div>
+          </div>
+
+          <!-- Summary cards with general averages of choices -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-slate-900/40 border border-rose-900/30 p-5 rounded-2xl flex items-center justify-between glassmorphism">
+              <div class="space-y-1">
+                <span class="text-xs font-bold text-rose-400 uppercase tracking-wider">🔴 Opción A (Promedio)</span>
+                <h3 class="text-3xl font-display font-black text-white">${macro.pctA}%</h3>
+                <p class="text-xs text-slate-400">No sabían que existía</p>
+              </div>
+              <div class="w-12 h-12 bg-rose-500/15 rounded-xl flex items-center justify-center text-rose-400">
+                <i data-lucide="eye-off" class="w-6 h-6"></i>
+              </div>
+            </div>
+
+            <div class="bg-slate-900/40 border border-amber-950/35 p-5 rounded-2xl flex items-center justify-between glassmorphism">
+              <div class="space-y-1">
+                <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">🟡 Opción B (Promedio)</span>
+                <h3 class="text-3xl font-display font-black text-white">${macro.pctB}%</h3>
+                <p class="text-xs text-slate-400">Sabían que existía, pero no qué era</p>
+              </div>
+              <div class="w-12 h-12 bg-amber-500/15 rounded-xl flex items-center justify-center text-amber-400">
+                <i data-lucide="help-circle" class="w-6 h-6"></i>
+              </div>
+            </div>
+
+            <div class="bg-slate-900/40 border border-emerald-950/35 p-5 rounded-2xl flex items-center justify-between glassmorphism">
+              <div class="space-y-1">
+                <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">🟢 Opción C (Promedio)</span>
+                <h3 class="text-3xl font-display font-black text-white">${macro.pctC}%</h3>
+                <p class="text-xs text-slate-400">Sabían de su existencia y la usaron</p>
+              </div>
+              <div class="w-12 h-12 bg-emerald-500/15 rounded-xl flex items-center justify-center text-emerald-400">
+                <i data-lucide="award" class="w-6 h-6"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Concept distributions details and graphs -->
+          <div class="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xl glassmorphism">
+            <h3 class="text-lg font-display font-extrabold text-white flex items-center gap-2">
+              <i data-lucide="bar-chart-3" class="w-5 h-5 text-indigo-400"></i>
+              Semaforización por Concepto Tecnológico (Muestra del Aula)
+            </h3>
+
+            <div class="space-y-6">
+              ${CONCEPTS.map((concept, index) => {
+                const votes = getConceptVotes(concept.id);
+                const totalVotes = votes.A + votes.B + votes.C;
+                const pctA = Math.round((votes.A / totalVotes) * 100) || 0;
+                const pctB = Math.round((votes.B / totalVotes) * 100) || 0;
+                const pctC = Math.round((votes.C / totalVotes) * 100) || 0;
+
+                return `
+                  <div class="p-4 bg-slate-950 rounded-xl border border-slate-800/60 hover:border-slate-800 transition-all space-y-3">
+                    <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-1.5">
+                      <h4 class="font-semibold text-sm sm:text-base text-slate-200">
+                        ${index + 1}. ${concept.title}
+                      </h4>
+                      <div class="flex items-center gap-2.5 text-xs text-slate-400">
+                        <span>🔴 Opción A: ${votes.A} (${pctA}%)</span> • 
+                        <span>🟡 Opción B: ${votes.B} (${pctB}%)</span> • 
+                        <span>🟢 Opción C: ${votes.C} (${pctC}%)</span>
+                      </div>
+                    </div>
+
+                    <!-- Horizontal stacked bar diagram (Semaforización pura) -->
+                    <div class="h-4 w-full rounded-md bg-slate-900 overflow-hidden flex border border-slate-800/40">
+                      ${pctA > 0 ? `<div style="width: ${pctA}%" class="bg-rose-500 transition-all duration-500" title="A: ${pctA}%"></div>` : ''}
+                      ${pctB > 0 ? `<div style="width: ${pctB}%" class="bg-amber-500 transition-all duration-500" title="B: ${pctB}%"></div>` : ''}
+                      ${pctC > 0 ? `<div style="width: ${pctC}%" class="bg-emerald-500 transition-all duration-500" title="C: ${pctC}%"></div>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Highlight teacher prompt closure quote -->
+          <div class="p-6 sm:p-8 bg-gradient-to-r from-indigo-900/80 via-purple-900/60 to-slate-900 rounded-3xl border-2 border-indigo-500/30 relative overflow-hidden shadow-2xl glassmorphism">
+            <div class="absolute top-0 right-0 p-4 opacity-10">
+              <i data-lucide="quote" class="w-32 h-32 text-indigo-400"></i>
+            </div>
+            <div class="relative space-y-4 max-w-3xl">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wider bg-white/10 text-indigo-200 uppercase">
+                💡 Consejo de Cierre para la Transición al Debate
+              </span>
+              <h3 class="text-xl sm:text-2xl font-display font-bold text-white leading-snug">
+                Proyecta esto antes de abrir Brisk:
+              </h3>
+              <p class="text-indigo-100 text-base sm:text-lg italic font-medium leading-relaxed pl-4 border-l-4 border-amber-400">
+                "Colegas, si la mayoría se encuentra en el color amarillo o rojo en herramientas como la Webquest o la Web 1.0, presten mucha atención en el debate de Brisk, porque ahí descubriremos que dominar el pasado es el único camino real para no dejarse engañar por el brillo de las tecnologías del presente. ¡Entremos a Brisk Boost!"
+              </p>
+              <div class="pt-2">
+                <button 
+                  onclick="showCustomAlert('¡Llamado de atención de Brisk enviado al proyector virtual de la clase!')"
+                  class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold rounded-xl text-xs sm:text-sm tracking-wide transition-all shadow-lg shadow-amber-500/20 uppercase"
+                >
+                  ⚡ ¡Destacar mensaje e iniciar Brisk Boost!
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      `;
+    }
+
+    // Modal render helper
+    function renderAlertModal() {
+      const oldModal = document.getElementById('custom-alert-modal');
+      if (oldModal) oldModal.remove();
+
+      if (!state.customAlertMessage) return;
+
+      const modalHTML = `
+        <div id="custom-alert-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm transition-opacity duration-300">
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl relative animate-fade-in-up">
+            <div class="flex items-start gap-4">
+              <div class="p-3 bg-indigo-500/10 rounded-xl text-indigo-400">
+                <i data-lucide="info" class="w-6 h-6"></i>
+              </div>
+              <div class="space-y-2">
+                <h3 class="text-lg font-display font-bold text-white">Mensaje del Termómetro</h3>
+                <p class="text-slate-300 text-sm leading-relaxed">${state.customAlertMessage}</p>
+              </div>
+            </div>
+            <div class="mt-6 flex justify-end">
+              <button 
+                onclick="closeCustomAlert()" 
+                class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all shadow-lg shadow-indigo-500/10"
+              >
+                Entendido
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.insertAdjacentHTML('beforeend', modalHTML);
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // Binding functions directly to global window object so inline HTML onclicks run seamlessly
+    window.setViewMode = setViewMode;
+    window.selectOption = selectOption;
+    window.prevQuestion = prevQuestion;
+    window.nextQuestion = nextQuestion;
+    window.submitStudent = submitStudent;
+    window.resetStudent = resetStudent;
+    window.copyResults = copyResults;
+    window.handleRangeChange = handleRangeChange;
+    window.regenerateTeacherData = regenerateTeacherData;
+    window.showCustomAlert = showCustomAlert;
+    window.closeCustomAlert = closeCustomAlert;
+
+    // Run initialization on load
+    window.onload = async function () {
+      await initFirebase();
+      render();
+    };
+  </script>
+
+</body>
+</html>
