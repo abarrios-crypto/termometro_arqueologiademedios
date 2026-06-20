@@ -7,11 +7,11 @@
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Outfit for a premium tech-academic feeling -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <!-- Lucide Icons for high fidelity visuals -->
+  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   
   <script>
@@ -26,12 +26,12 @@
           animation: {
             'pulse-soft': 'pulseSoft 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
             'bounce-subtle': 'bounceSubtle 1.5s ease-in-out infinite',
-            'fade-in-up': 'fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'fade-in-up': 'fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
           },
           keyframes: {
             pulseSoft: {
               '0%, 100%': { opacity: '1', transform: 'scale(1)' },
-              '50%': { opacity: '.85', transform: 'scale(1.015)' },
+              '50%': { opacity: '.85', transform: 'scale(1.01)' },
             },
             bounceSubtle: {
               '0%, 100%': { transform: 'translateY(0)' },
@@ -48,21 +48,6 @@
   </script>
   
   <style>
-    /* Premium custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0f172a;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #334155;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #475569;
-    }
-    
     .glassmorphism {
       background: rgba(15, 23, 42, 0.65);
       backdrop-filter: blur(16px);
@@ -84,114 +69,102 @@
       mask-composite: exclude;
       pointer-events: none;
     }
+
+    /* ESTILOS DE IMPRESIÓN EXCLUSIVOS: Formato blanco y negro elegante para ahorro de tinta en PDF */
+    @media print {
+      body {
+        background: white !important;
+        color: black !important;
+        font-family: 'Inter', sans-serif !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-indigo-500 selection:text-white overflow-x-hidden antialiased">
 
-  <div class="min-h-screen flex flex-col justify-between">
+  <!-- Contenedor principal de pantalla (Se oculta al imprimir) -->
+  <div class="min-h-screen flex flex-col justify-between no-print">
     
     <!-- HEADER -->
     <header class="border-b border-slate-800/80 bg-slate-900/40 backdrop-blur-md sticky top-0 z-50">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
-        <div class="flex items-center gap-3 justify-between w-full sm:w-auto">
-          <div class="flex items-center gap-3">
-            <div class="p-2.5 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl shadow-lg shadow-indigo-500/10">
-              <i data-lucide="compass" class="w-6 h-6 text-white animate-pulse-soft"></i>
-            </div>
-            <div>
-              <h1 class="font-display font-extrabold text-xl sm:text-2xl bg-gradient-to-r from-white via-slate-200 to-indigo-400 bg-clip-text text-transparent tracking-tight">
-                Arqueología de Medios
-              </h1>
-              <p class="text-xs text-slate-400">Termómetro de Conocimiento & Autoevaluación Anónima</p>
-            </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+          <div class="p-2.5 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl shadow-lg">
+            <i data-lucide="compass" class="w-6 h-6 text-white animate-pulse-soft"></i>
           </div>
-          
-          <!-- Cloud Connection Status Badge (Mobile) -->
-          <div id="conn-status-mobile" class="sm:hidden"></div>
+          <div>
+            <h1 class="font-display font-extrabold text-xl sm:text-2xl bg-gradient-to-r from-white via-slate-200 to-indigo-400 bg-clip-text text-transparent tracking-tight">
+              Arqueología de Medios
+            </h1>
+            <p class="text-xs text-slate-400">Termómetro de Autoevaluación Individual</p>
+          </div>
         </div>
-
-        <!-- Connection Badge (Desktop) and Navigation Toggle -->
-        <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-          <div id="conn-status-desktop" class="hidden sm:block"></div>
-
-          <!-- Toggle View Mode Buttons -->
-          <div class="flex bg-slate-950/80 p-1 rounded-xl border border-slate-800/60 w-full sm:w-auto">
-            <button
-              id="btn-student-view"
-              onclick="setViewMode('student')"
-              class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold tracking-wide transition-all bg-gradient-to-r from-indigo-600 to-indigo-700 text-white shadow-lg shadow-indigo-500/15"
-            >
-              <i data-lucide="user" class="w-4 h-4"></i>
-              Vista Estudiante
-            </button>
-            <button
-              id="btn-teacher-view"
-              onclick="setViewMode('teacher')"
-              class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold tracking-wide transition-all text-slate-400 hover:text-white hover:bg-slate-900"
-            >
-              <i data-lucide="presentation" class="w-4 h-4"></i>
-              Proyección Aula
-            </button>
-          </div>
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+            <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+            Entrega Local Activa
+          </span>
         </div>
       </div>
     </header>
 
     <!-- MAIN CONTAINER -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8" id="main-content">
-      <!-- Dynamic content will be rendered here -->
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-8" id="main-content">
+      <!-- Las vistas dinámicas del quiz y diagnóstico se renderizan aquí -->
     </main>
 
     <!-- FOOTER -->
     <footer class="border-t border-slate-800/80 bg-slate-950 py-6 text-center text-xs text-slate-500 mt-12">
-      <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-3">
-        <p>© 2026 Arqueología de Medios. Creado para la actividad interactiva de Adriana.</p>
-        <div class="flex gap-4">
-          <span class="hover:text-slate-300 transition-colors">Termómetro de Autoevaluación</span>
-        </div>
-      </div>
+      <p>© 2026 Arqueología de Medios. Actividad de Autoevaluación diseñada por Adriana.</p>
     </footer>
 
   </div>
 
-  <!-- Firebase Scripts Configured via ESM with robust fallback -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, doc, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <!-- SECCIÓN OCULTA EN PANTALLA, ACTIVA EN IMPRESIÓN (DISEÑO LIMPIO PARA EL PDF) -->
+  <div id="print-section" class="hidden print:block p-8 bg-white text-black">
+    <!-- El contenido estructurado del reporte imprimible se inyectará aquí dinámicamente -->
+  </div>
 
-    // Data definition
+  <!-- APPLICATION LOGIC -->
+  <script>
+    // Concept Data Definition
     const CONCEPTS = [
       {
         id: 'web1',
         block: 1,
-        blockName: 'Eras de la Evolución Tecnológica',
+        blockName: 'Las Eras de la Evolución Tecnológica',
         title: 'Web 1.0 (Internet de solo lectura)',
-        desc: 'Páginas web estáticas, enciclopedias digitales fijas y blogs de consulta tradicionales sin interacción directa ni creación de contenido por parte del usuario.',
+        desc: 'Páginas web estáticas, enciclopedias digitales fijas y blogs de consulta tradicionales sin interacción del usuario.',
         icon: 'book-open'
       },
       {
         id: 'web2',
         block: 1,
-        blockName: 'Eras de la Evolución Tecnológica',
+        blockName: 'Las Eras de la Evolución Tecnológica',
         title: 'Web 2.0 (Web social y colaborativa)',
-        desc: 'Plataformas interactivas y redes sociales donde cualquier usuario puede crear, editar, comentar y compartir contenidos de forma abierta y bidireccional.',
+        desc: 'Plataformas donde cualquier usuario puede crear, editar y compartir contenidos de forma abierta.',
         icon: 'users'
       },
       {
         id: 'web3',
         block: 1,
-        blockName: 'Eras de la Evolución Tecnológica',
+        blockName: 'Las Eras de la Evolución Tecnológica',
         title: 'Web 3.0 / Era Algorítmica (Frontera actual)',
-        desc: 'Redes inteligentes y semánticas que procesan datos en tiempo real mediante IA, generando contenido automatizado, conexiones descentralizadas e interfaces ultra-personalizadas.',
+        desc: 'Redes inteligentes que procesan datos en tiempo real, generan contenido automatizado y adaptan las interfaces según el perfil del usuario.',
         icon: 'cpu'
       },
       {
         id: 'radio_tv',
         block: 2,
         blockName: 'Medios y Recursos Clave',
-        title: 'Principios de Radio y TV Educativa',
-        desc: 'Estructuración de guiones técnicos precisos y narrativas audiovisuales de alta capacidad de síntesis para medios educativos unidireccionales clásicos.',
+        title: 'Principios de Radio y Televisión Educativa',
+        desc: 'Estructuración de guiones técnicos y narrativas audiovisuales de alta síntesis para medios unidireccionales.',
         icon: 'radio'
       },
       {
@@ -199,7 +172,7 @@
         block: 2,
         blockName: 'Medios y Recursos Clave',
         title: 'Foros de Discusión y Chats Académicos',
-        desc: 'Espacios virtuales diseñados estructuradamente para fomentar el debate asincrónico, la argumentación escrita formal y la construcción reflexiva de ideas.',
+        desc: 'Espacios virtuales diseñados específicamente para el debate asincrónico y la argumentación escrita estructurada.',
         icon: 'message-square'
       },
       {
@@ -207,7 +180,7 @@
         block: 2,
         blockName: 'Medios y Recursos Clave',
         title: 'Wikis Escolares',
-        desc: 'Herramientas digitales basadas primordialmente en texto para la construcción de conocimiento colaborativo, masivo y simétrico sobre temas de estudio.',
+        desc: 'Herramientas digitales basadas en texto para la construcción colaborativa, masiva y simétrica de un documento de conocimiento.',
         icon: 'file-text'
       },
       {
@@ -215,316 +188,40 @@
         block: 2,
         blockName: 'Medios y Recursos Clave',
         title: 'Webquests',
-        desc: 'Estrategias metodológicas estructuradas paso a paso (introducción, tarea, proceso, recursos) destinadas a orientar de forma reflexiva la investigación guiada en internet.',
+        desc: 'Estrategias metodológicas estructuradas paso a paso (introducción, tarea, proceso) para guiar la investigación de los alumnos en internet.',
         icon: 'compass'
       },
       {
         id: 'prompts',
         block: 2,
         blockName: 'Medios y Recursos Clave',
-        title: 'Ingeniería de Prompts (IA)',
-        desc: 'El diseño, redacción e instrucción detallada de comandos específicos (definiendo roles, contextos, limitaciones y formatos) para interactuar óptimamente con un asistente de Inteligencia Artificial.',
+        title: 'Ingeniería de Prompts (Comandos para IA)',
+        desc: 'El diseño e instrucción detallada de órdenes específicas (contexto, rol, límites) para comandar a un asistente de Inteligencia Artificial.',
         icon: 'sparkles'
       }
     ];
 
     const OPTIONS = [
-      { key: 'A', label: 'No sabía que existía', color: 'rose', badge: '🔴 Opción A' },
-      { key: 'B', label: 'Sabía que existía, pero no qué era o en qué consistía', color: 'amber', badge: '🟡 Opción B' },
-      { key: 'C', label: 'Sabía de su existencia y la(s) he usado', color: 'emerald', badge: '🟢 Opción C' }
+      { key: 'A', label: 'No sabía que existía.', color: 'rose', badge: '🔴 Opción A' },
+      { key: 'B', label: 'Sabía que existía, pero no qué era o en qué consistía.', color: 'amber', badge: '🟡 Opción B' },
+      { key: 'C', label: 'Sabía de su existencia y la(s) he usado.', color: 'emerald', badge: '🟢 Opción C' }
     ];
 
-    // Global application State
+    // State
     let state = {
-      viewMode: 'student', // 'student' | 'teacher'
       responses: {}, // { conceptId: optionKey }
-      isSubmitted: false,
       activeConceptIndex: 0,
-      
-      // Cloud/Firebase stats
-      firebaseConnected: false,
-      onlineSubmissions: [], // Real database responses fetched
-      
-      // Local Demo Sandbox stats (when Firebase is disconnected/unavailable)
-      simulationSize: 30,
-      simulatedData: [],
-      
-      copyStatus: false,
-      customAlertMessage: null
+      isFinished: false,
+      studentName: "",
+      nameError: false // Control de error de validación del nombre en lugar de alert()
     };
 
-    // Firebase Initialization & Strict Rule Implementation
-    let db = null;
-    let auth = null;
-    let appId = typeof __app_id !== 'undefined' ? __app_id : 'arqueologia-medios-app';
-
-async function initFirebase() {
-  try {
-    let firebaseConfig;
-    
-    if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-      firebaseConfig = JSON.parse(__firebase_config);
-    } else {
-      // Credenciales de Firebase proporcionadas por el usuario para ejecución independiente
-      firebaseConfig = {
-        apiKey: "AIzaSyBcfSxGz9V0TOGhZsMBn1-ZBQM9lGHu32U",
-        authDomain: "termometro-arqueologia.firebaseapp.com",
-        projectId: "termometro-arqueologia",
-        storageBucket: "termometro-arqueologia.firebasestorage.app",
-        messagingSenderId: "657034305240",
-        appId: "1:657034305240:web:fd340cd221832672a2c1ad",
-        measurementId: "G-HTEV78YWXG"
-      };
-    }
-
-    const app = initializeApp(firebaseConfig);
-    auth = getAuth(app);
-    db = getFirestore(app);
-
-    // Autenticar primero antes de realizar consultas
-    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-      await signInWithCustomToken(auth, __initial_auth_token);
-    } else {
-      await signInAnonymously(auth);
-    }
-
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        state.firebaseConnected = true;
-        updateConnectionBadge();
-        // Escucha de cambios en tiempo real activa
-        setupRealtimeDatabaseListener();
-      } else {
-        state.firebaseConnected = false;
-        updateConnectionBadge();
-      }
-    });
-  } catch (err) {
-    console.error("Firebase Initialization Failed: ", err);
-    state.firebaseConnected = false;
-    updateConnectionBadge();
-    generateSimulatedClassData(state.simulationSize);
-  }
-}
-
-    // Subscribe to Firestore (Rule 1: Path /artifacts/{appId}/public/data/responses)
-    function setupRealtimeDatabaseListener() {
-      if (!db || !state.firebaseConnected) return;
-
-      const responsesCollectionRef = collection(db, 'artifacts', appId, 'public', 'data', 'responses');
-
-      // Setup live snapshot listener (Rule 2: No complex filters to bypass indexing errors)
-      onSnapshot(responsesCollectionRef, (snapshot) => {
-        const documents = [];
-        snapshot.forEach((doc) => {
-          documents.push(doc.data());
-        });
-        state.onlineSubmissions = documents;
-        
-        if (state.viewMode === 'teacher') {
-          render();
-        }
-      }, (error) => {
-        console.error("Firestore live synchronization failed: ", error);
-      });
-    }
-
-    // Write survey to Firestore safely
-    async function sendResponsesToFirestore() {
-      if (!state.firebaseConnected || !db) {
-        // If local demo, we simulate putting it into our local list
-        state.onlineSubmissions.push({ responses: { ...state.responses }, timestamp: new Date() });
-        return;
-      }
-
-      try {
-        const responsesCollectionRef = collection(db, 'artifacts', appId, 'public', 'data', 'responses');
-        await addDoc(responsesCollectionRef, {
-          responses: state.responses,
-          timestamp: serverTimestamp()
-        });
-      } catch (err) {
-        console.error("Failed to submit responses to cloud: ", err);
-        showCustomAlert("No se pudo subir la respuesta a la nube, pero se guardará localmente.");
-      }
-    }
-
-    // Render Cloud connection indicator
-    function updateConnectionBadge() {
-      const badgeHTML = state.firebaseConnected 
-        ? `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-sm">
-             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-             Nube Activa (Tiempo Real)
-           </span>`
-        : `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-sm" title="Usando simulación de datos local">
-             <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-             Modo Simulador Local
-           </span>`;
-
-      const desktopBadge = document.getElementById('conn-status-desktop');
-      const mobileBadge = document.getElementById('conn-status-mobile');
-      if (desktopBadge) desktopBadge.innerHTML = badgeHTML;
-      if (mobileBadge) mobileBadge.innerHTML = badgeHTML;
-    }
-
-    // Simulate fallback data when Firebase is not connected
-    function generateSimulatedClassData(size) {
-      const simulatedVotes = [];
-      for (let i = 0; i < size; i++) {
-        let submissionResponses = {};
-        CONCEPTS.forEach(concept => {
-          let rand = Math.random();
-          let choice = 'B';
-          let weightA = 0.25, weightB = 0.45, weightC = 0.30;
-          
-          if (concept.id === 'prompts') { weightA = 0.15; weightB = 0.35; weightC = 0.50; }
-          if (concept.id === 'webquests') { weightA = 0.50; weightB = 0.35; weightC = 0.15; }
-          if (concept.id === 'web2') { weightA = 0.05; weightB = 0.20; weightC = 0.75; }
-
-          if (rand < weightA) choice = 'A';
-          else if (rand < weightA + weightB) choice = 'B';
-          else choice = 'C';
-
-          submissionResponses[concept.id] = choice;
-        });
-        simulatedVotes.push({ responses: submissionResponses });
-      }
-      state.onlineSubmissions = simulatedVotes;
-    }
-
-    // Custom non-blocking modal alert
-    function showCustomAlert(message) {
-      state.customAlertMessage = message;
-      renderAlertModal();
-    }
-
-    function closeCustomAlert() {
-      state.customAlertMessage = null;
-      const modal = document.getElementById('custom-alert-modal');
-      if (modal) {
-        modal.classList.add('opacity-0', 'pointer-events-none');
-        setTimeout(() => modal.remove(), 300);
-      }
-    }
-
-    // Student stats computations
-    function getStudentStats() {
-      const total = CONCEPTS.length;
-      const counts = { A: 0, B: 0, C: 0 };
-      
-      Object.values(state.responses).forEach(val => {
-        counts[val]++;
-      });
-
-      const pctA = Math.round((counts.A / total) * 100) || 0;
-      const pctB = Math.round((counts.B / total) * 100) || 0;
-      const pctC = Math.round((counts.C / total) * 100) || 0;
-
-      let archetype = {
-        title: 'Explorador del Pasado Analógico',
-        desc: 'Tienes un gran viaje por delante. Tu punto de partida demuestra que estás listo para asimilar de forma crítica cómo el software moderno heredó estructuras clásicas.',
-        color: 'from-rose-500 to-amber-500',
-        badge: 'Nivel: Explorador Inicial'
-      };
-
-      if (pctC > 50) {
-        archetype = {
-          title: 'Arquitecto del Ecosistema Algorítmico',
-          desc: 'Posees una sólida base interactiva y práctica. Tu reto en el debate es analizar de forma arqueológica por qué ciertas tecnologías son vitales antes de discutir su uso mecánico.',
-          color: 'from-emerald-500 to-cyan-500',
-          badge: 'Nivel: Arquitecto Tecnológico'
-        };
-      } else if (pctB > pctA && pctB > pctC) {
-        archetype = {
-          title: 'Navegante de la Transición Digital',
-          desc: 'Conoces los conceptos y el mapa general, pero necesitas consolidar su aplicación empírica. ¡El debate te ayudará a conectar la teoría con la praxis interactiva!',
-          color: 'from-amber-500 to-emerald-500',
-          badge: 'Nivel: Navegante de Transición'
-        };
-      }
-
-      return { counts, pctA, pctB, pctC, archetype };
-    }
-
-    // Calculate aggregated stats from Cloud/Local submissions
-    function getMacroStats() {
-      const totalDocs = state.onlineSubmissions.length;
-      if (totalDocs === 0) return { pctA: 0, pctB: 0, pctC: 0, total: 0 };
-
-      let totalA = 0, totalB = 0, totalC = 0;
-      state.onlineSubmissions.forEach(sub => {
-        Object.values(sub.responses).forEach(answer => {
-          if (answer === 'A') totalA++;
-          else if (answer === 'B') totalB++;
-          else if (answer === 'C') totalC++;
-        });
-      });
-
-      const grandTotal = totalA + totalB + totalC || 1;
-      return {
-        pctA: Math.round((totalA / grandTotal) * 100),
-        pctB: Math.round((totalB / grandTotal) * 100),
-        pctC: Math.round((totalC / grandTotal) * 100),
-        total: totalDocs
-      };
-    }
-
-    // Calculate votes distribution per concept for the dashboard
-    function getConceptVotes(conceptId) {
-      let countA = 0, countB = 0, countC = 0;
-      state.onlineSubmissions.forEach(sub => {
-        const ans = sub.responses[conceptId];
-        if (ans === 'A') countA++;
-        else if (ans === 'B') countB++;
-        else if (ans === 'C') countC++;
-      });
-      return { A: countA, B: countB, C: countC };
-    }
-
-    // Copy to Clipboard utility (Fully Anonymous)
-    function copyResults() {
-      const stats = getStudentStats();
-      let textResult = `📊 TERMÓMETRO DE CONOCIMIENTO (AUTOEVALUACIÓN ANÓNIMA)\n\n`;
-      
-      CONCEPTS.forEach((c, index) => {
-        const resp = state.responses[c.id];
-        const respLabel = OPTIONS.find(o => o.key === resp)?.label || 'Sin responder';
-        textResult += `${index + 1}. ${c.title} -> [Opción ${resp || '-'}] ${respLabel}\n`;
-      });
-      
-      textResult += `\nDiagnóstico: ${stats.archetype.title} (${stats.archetype.badge})\n🔴 Opción A: ${stats.pctA}% | 🟡 Opción B: ${stats.pctB}% | 🟢 Opción C: ${stats.pctC}%\n¡Listo para debatir!`;
-      
-      const tempTextArea = document.createElement('textarea');
-      tempTextArea.value = textResult;
-      document.body.appendChild(tempTextArea);
-      tempTextArea.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempTextArea);
-      
-      state.copyStatus = true;
-      render();
-      
-      setTimeout(() => {
-        state.copyStatus = false;
-        render();
-      }, 2500);
-    }
-
-
-    function setViewMode(mode) {
-      state.viewMode = mode;
-      
-      const btnStudent = document.getElementById('btn-student-view');
-      const btnTeacher = document.getElementById('btn-teacher-view');
-      
-      if (mode === 'student') {
-        btnStudent.className = "flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold tracking-wide transition-all bg-gradient-to-r from-indigo-600 to-indigo-700 text-white shadow-lg shadow-indigo-500/15";
-        btnTeacher.className = "flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold tracking-wide transition-all text-slate-400 hover:text-white hover:bg-slate-900";
-      } else {
-        btnStudent.className = "flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold tracking-wide transition-all text-slate-400 hover:text-white hover:bg-slate-900";
-        btnTeacher.className = "flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold tracking-wide transition-all bg-gradient-to-r from-purple-600 to-purple-700 text-white shadow-lg shadow-purple-500/15";
-      }
-      
+    function startApp() {
+      state.responses = {};
+      state.activeConceptIndex = 0;
+      state.isFinished = false;
+      state.studentName = "";
+      state.nameError = false;
       render();
     }
 
@@ -547,81 +244,233 @@ async function initFirebase() {
       }
     }
 
-    async function submitStudent() {
-      state.isSubmitted = true;
-      render();
-      await sendResponsesToFirestore();
-    }
-
-    function resetStudent() {
-      state.responses = {};
-      state.isSubmitted = false;
-      state.activeConceptIndex = 0;
+    function finishQuiz() {
+      state.isFinished = true;
       render();
     }
 
-    function handleRangeChange(value) {
-      state.simulationSize = Number(value);
-      generateSimulatedClassData(state.simulationSize);
-      render();
+    function getDiagnostics() {
+      const total = CONCEPTS.length;
+      const counts = { A: 0, B: 0, C: 0 };
+      
+      Object.values(state.responses).forEach(val => {
+        counts[val]++;
+      });
+
+      const pctA = Math.round((counts.A / total) * 100) || 0;
+      const pctB = Math.round((counts.B / total) * 100) || 0;
+      const pctC = Math.round((counts.C / total) * 100) || 0;
+
+      let archetype = {
+        title: 'Explorador del Pasado Analógico',
+        desc: 'Demuestras un alto interés por descubrir las raíces tecnológicas. Tu punto de partida es honesto y silencioso; estás listo para asimilar cómo el software moderno y la inteligencia algorítmica heredaron estructuras del pasado.',
+        color: 'from-rose-500 to-amber-500',
+        badge: 'Nivel: Explorador Inicial'
+      };
+
+      if (pctC > 50) {
+        archetype = {
+          title: 'Arquitecto del Ecosistema Algorítmico',
+          desc: 'Posees un nivel práctico destacado sobre las herramientas contemporáneas. Tu verdadero reto en el debate es entender los cimientos históricos para no dejarte cegar por el brillo del presente tecnológico.',
+          color: 'from-emerald-500 to-cyan-500',
+          badge: 'Nivel: Arquitecto Tecnológico'
+        };
+      } else if (pctB > pctA && pctB > pctC) {
+        archetype = {
+          title: 'Navegante de la Transición Digital',
+          desc: 'Tienes un conocimiento teórico general de las herramientas, pero te falta asentar su práctica. El debate interactivo te ayudará a consolidar la teoría y la praxis interactiva de manera fluida.',
+          color: 'from-amber-500 to-emerald-500',
+          badge: 'Nivel: Navegante de Transición'
+        };
+      }
+
+      return { counts, pctA, pctB, pctC, archetype };
     }
 
-    function regenerateTeacherData() {
-      generateSimulatedClassData(state.simulationSize);
-      render();
+    function updateStudentName(nameValue) {
+      state.studentName = nameValue;
+      if (nameValue.trim().length > 0) {
+        state.nameError = false;
+        // Remueve la advertencia visual si el alumno empieza a escribir
+        const warning = document.getElementById('name-warning-label');
+        if (warning) warning.classList.add('hidden');
+      }
     }
 
+    // DISPARADOR DE IMPRESIÓN/PDF
+    function downloadPDF() {
+      const nameInput = document.getElementById('student-name-input');
+      const name = nameInput ? nameInput.value.trim() : "";
+      
+      if (!name) {
+        state.nameError = true;
+        const warning = document.getElementById('name-warning-label');
+        if (warning) warning.classList.remove('hidden');
+        if (nameInput) nameInput.focus();
+        return;
+      }
+
+      state.studentName = name;
+      
+      // Inyectar el diseño de impresión limpio de manera dinámica
+      const diagnostics = getDiagnostics();
+      const printContainer = document.getElementById('print-section');
+      
+      const today = new Date().toLocaleDateString('es-ES', {
+        year: 'numeric', month: 'long', day: 'numeric'
+      });
+
+      printContainer.innerHTML = `
+        <div style="font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; color: #000; padding: 20px;">
+          <!-- Encabezado oficial -->
+          <div style="border-bottom: 3px solid #4f46e5; padding-bottom: 12px; margin-bottom: 24px; text-align: center;">
+            <h1 style="font-size: 26px; font-weight: bold; margin: 0; color: #1e1b4b; text-transform: uppercase; letter-spacing: 1px;">
+              Reporte Oficial de Autoevaluación
+            </h1>
+            <p style="font-size: 14px; color: #4b5563; margin: 4px 0 0 0; font-weight: bold;">
+              Actividad: Termómetro de Conocimiento (Arqueología de Medios)
+            </p>
+          </div>
+
+          <!-- Datos de entrega -->
+          <div style="background-color: #f3f4f6; border-radius: 8px; padding: 16px; margin-bottom: 24px; font-size: 14px; border-left: 5px solid #4f46e5;">
+            <table style="width: 100%; border-collapse: collapse;">
+              <tr>
+                <td style="width: 15%; font-weight: bold; padding: 4px 0;">Estudiante:</td>
+                <td style="width: 85%; padding: 4px 0; font-size: 16px; color: #111827; font-weight: bold;">${state.studentName}</td>
+              </tr>
+              <tr>
+                <td style="font-weight: bold; padding: 4px 0;">Fecha:</td>
+                <td style="padding: 4px 0; color: #374151;">${today}</td>
+              </tr>
+              <tr>
+                <td style="font-weight: bold; padding: 4px 0;">Asignatura:</td>
+                <td style="padding: 4px 0; color: #374151;">Arqueología de Medios</td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- Diagnóstico de Dominio -->
+          <div style="border: 2px solid #e5e7eb; border-radius: 8px; padding: 20px; margin-bottom: 24px; background-color: #fafafa;">
+            <span style="background-color: #4f46e5; color: white; padding: 4px 10px; font-size: 10px; font-weight: bold; border-radius: 9999px; text-transform: uppercase;">
+              ${diagnostics.archetype.badge}
+            </span>
+            <h3 style="font-size: 20px; font-weight: bold; margin: 10px 0 6px 0; color: #1e1b4b;">
+              Arquetipo: ${diagnostics.archetype.title}
+            </h3>
+            <p style="font-size: 13.5px; color: #374151; line-height: 1.5; margin: 0;">
+              ${diagnostics.archetype.desc}
+            </p>
+          </div>
+
+          <!-- Distribución Porcentual -->
+          <div style="margin-bottom: 28px;">
+            <h4 style="font-size: 14px; font-weight: bold; text-transform: uppercase; margin-bottom: 10px; color: #4b5563;">
+              Balance del Termómetro Técnico:
+            </h4>
+            
+            <div style="height: 24px; border-radius: 6px; display: flex; overflow: hidden; border: 1px solid #d1d5db; margin-bottom: 12px;">
+              ${diagnostics.pctA > 0 ? `<div style="width: ${diagnostics.pctA}%; background-color: #f43f5e; color: white; text-align: center; font-size: 11px; line-height: 24px; font-weight: bold;">🔴 Opción A (${diagnostics.pctA}%)</div>` : ''}
+              ${diagnostics.pctB > 0 ? `<div style="width: ${diagnostics.pctB}%; background-color: #f59e0b; color: black; text-align: center; font-size: 11px; line-height: 24px; font-weight: bold;">🟡 Opción B (${diagnostics.pctB}%)</div>` : ''}
+              ${diagnostics.pctC > 0 ? `<div style="width: ${diagnostics.pctC}%; background-color: #10b981; color: white; text-align: center; font-size: 11px; line-height: 24px; font-weight: bold;">🟢 Opción C (${diagnostics.pctC}%)</div>` : ''}
+            </div>
+
+            <div style="font-size: 12px; color: #4b5563; display: flex; justify-content: space-between;">
+              <span>🔴 No sabía que existía: <strong>${diagnostics.counts.A} conceptos</strong></span>
+              <span>🟡 Sabía existencia, no qué era: <strong>${diagnostics.counts.B} conceptos</strong></span>
+              <span>🟢 Lo sabía y lo he usado: <strong>${diagnostics.counts.C} conceptos</strong></span>
+            </div>
+          </div>
+
+          <!-- Matriz de respuestas del alumno -->
+          <h4 style="font-size: 14px; font-weight: bold; text-transform: uppercase; margin-bottom: 12px; color: #4b5563; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">
+            Detalle de Respuestas del Alumno:
+          </h4>
+          
+          <table style="width: 100%; border-collapse: collapse; font-size: 12.5px;">
+            <thead>
+              <tr style="background-color: #f3f4f6; text-align: left;">
+                <th style="padding: 8px; border: 1px solid #e5e7eb; font-weight: bold;">Concepto</th>
+                <th style="padding: 8px; border: 1px solid #e5e7eb; font-weight: bold; width: 12%;">Bloque</th>
+                <th style="padding: 8px; border: 1px solid #e5e7eb; font-weight: bold; width: 25%;">Valoración</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${CONCEPTS.map((concept, index) => {
+                const ansKey = state.responses[concept.id];
+                const option = OPTIONS.find(o => o.key === ansKey);
+                let colorLabel = "";
+                if (ansKey === 'A') colorLabel = "color: #b91c1c; font-weight: bold;";
+                if (ansKey === 'B') colorLabel = "color: #b45309; font-weight: bold;";
+                if (ansKey === 'C') colorLabel = "color: #047857; font-weight: bold;";
+
+                return `
+                  <tr>
+                    <td style="padding: 8px; border: 1px solid #e5e7eb; line-height: 1.4;">
+                      <strong>${index + 1}. ${concept.title}</strong>
+                    </td>
+                    <td style="padding: 8px; border: 1px solid #e5e7eb; text-align: center;">B${concept.block}</td>
+                    <td style="padding: 8px; border: 1px solid #e5e7eb; ${colorLabel}">
+                      Opción ${ansKey}: ${option ? option.label : "Sin respuesta"}
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+
+          <!-- Mensaje Motivacional / Cierre docente -->
+          <div style="margin-top: 35px; padding: 15px; border-top: 1px dashed #cbd5e1; text-align: center; font-size: 12px; color: #64748b; line-height: 1.5;">
+            <p style="font-style: italic; font-weight: 500; color: #334155; margin: 0 0 4px 0;">
+              "Dominar el pasado es el único camino real para no dejarse engañar por el brillo de las tecnologías del presente. ¡Entremos a Brisk Boost!"
+            </p>
+            <p style="margin: 0; font-size: 11px; color: #94a3b8;">
+              © 2026 Arqueología de Medios • Autoevaluación de Práctica de Adriana.
+            </p>
+          </div>
+        </div>
+      `;
+
+      // Disparar la ventana de impresión nativa del sistema
+      window.print();
+    }
 
     function render() {
       const container = document.getElementById('main-content');
       
-      if (state.viewMode === 'student') {
-        container.innerHTML = renderStudentView();
-      } else {
-        container.innerHTML = renderTeacherView();
-      }
-      
-      // Reinstate Lucide icons
-      if (window.lucide) {
-        window.lucide.createIcons();
-      }
-    }
-
-    function renderStudentView() {
-      if (!state.isSubmitted) {
-        // Concept question layout (Now 100% anonymous)
+      if (!state.isFinished) {
+        // RENDER ACTIVE ASSESSMENT SCREEN
         const currentConcept = CONCEPTS[state.activeConceptIndex];
         const progressPercent = Math.round(((state.activeConceptIndex + 1) / CONCEPTS.length) * 100);
         const selectedResponse = state.responses[currentConcept.id] || null;
         const totalAnswered = Object.keys(state.responses).length;
         const isAllAnswered = totalAnswered === CONCEPTS.length;
 
-        return `
-          <div class="max-w-3xl mx-auto space-y-8 animate-fade-in-up">
+        container.innerHTML = `
+          <div class="space-y-8 animate-fade-in-up">
             
-            <!-- Intro educational Card -->
-            <div class="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-2xl glassmorphism custom-gradient-border">
+            <!-- Intro Card -->
+            <div class="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-6 relative overflow-hidden shadow-2xl glassmorphism custom-gradient-border">
               <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-500/5 rounded-full blur-3xl -z-10"></div>
               <div class="flex items-start gap-4">
-                <div class="hidden sm:flex p-3 bg-amber-500/10 rounded-xl text-amber-400">
-                  <i data-lucide="clock" class="w-6 h-6"></i>
+                <div class="hidden sm:flex p-3 bg-indigo-500/10 rounded-xl text-indigo-400">
+                  <i data-lucide="shield-alert" class="w-6 h-6"></i>
                 </div>
-                <div class="space-y-3 w-full">
+                <div class="space-y-2">
                   <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wider bg-indigo-500/10 text-indigo-400 uppercase border border-indigo-500/20">
-                    🧠 Autoevaluación Anónima
+                    💡 Checklist de Dominio
                   </span>
-                  <h2 class="text-xl sm:text-2xl font-display font-bold text-white">Instrucción para el Alumno:</h2>
-                  <p class="text-slate-300 text-sm leading-relaxed sm:text-base">
-                    Antes de abrir el debate, tómate 3 minutos para medir de manera honesta tu punto de partida técnico. Selecciona la opción que mejor describa tu experiencia previa con cada concepto de nuestra Arqueología de Medios. **Tus respuestas son totalmente confidenciales y anónimas**.
+                  <h2 class="text-xl font-display font-bold text-white">Medición Honesta de Práctica</h2>
+                  <p class="text-slate-300 text-sm leading-relaxed">
+                    Antes de abrir el debate, tómate un momento para evaluar tu punto de partida técnico de forma silenciosa y honesta. Responde a cada uno de los 8 conceptos. Al final, **introduce tu nombre para generar tu reporte oficial en PDF**.
                   </p>
                 </div>
               </div>
             </div>
 
-            <!-- Question Wizard Card -->
+            <!-- Quiz Wizard Panel -->
             <div class="bg-slate-900/70 border border-slate-800/80 rounded-2xl shadow-2xl overflow-hidden glassmorphism">
               
-              <!-- Block identification bar -->
               <div class="bg-slate-950 px-6 py-4 border-b border-slate-800/80 flex justify-between items-center flex-wrap gap-2">
                 <div class="flex items-center gap-2">
                   <span class="text-xs font-semibold uppercase px-2.5 py-1 rounded bg-slate-800 text-slate-400 border border-slate-700/50">
@@ -644,7 +493,6 @@ async function initFirebase() {
                 ></div>
               </div>
 
-              <!-- Main question prompt layout -->
               <div class="p-6 sm:p-8 space-y-6">
                 <div class="space-y-3">
                   <div class="flex items-center gap-3">
@@ -655,12 +503,12 @@ async function initFirebase() {
                       ${currentConcept.title}
                     </h3>
                   </div>
-                  <p class="text-slate-400 text-sm sm:text-base leading-relaxed pl-1">
+                  <p class="text-slate-400 text-sm leading-relaxed pl-1">
                     ${currentConcept.desc}
                   </p>
                 </div>
 
-                <!-- Three assessment buttons -->
+                <!-- 3 Options Assessment -->
                 <div class="space-y-3 pt-2">
                   ${OPTIONS.map(opt => {
                     const isSelected = selectedResponse === opt.key;
@@ -732,12 +580,12 @@ async function initFirebase() {
                   </button>
                 ` : `
                   <button
-                    onclick="submitStudent()"
+                    onclick="finishQuiz()"
                     ${!isAllAnswered ? 'disabled' : ''}
-                    class="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold transition-all shadow-lg shadow-emerald-500/10 disabled:opacity-40 disabled:pointer-events-none animate-pulse-soft"
+                    class="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold transition-all shadow-lg shadow-indigo-500/10 disabled:opacity-40 disabled:pointer-events-none animate-pulse-soft"
                   >
-                    <i data-lucide="send" class="w-4 h-4"></i>
-                    Enviar Respuestas
+                    <i data-lucide="calculator" class="w-4 h-4"></i>
+                    Calcular Resultados
                   </button>
                 `}
               </div>
@@ -745,326 +593,106 @@ async function initFirebase() {
           </div>
         `;
       } else {
-        // Submitted state / Results calculations dashboard
-        const stats = getStudentStats();
-        
-        return `
-          <div class="max-w-3xl mx-auto space-y-8 animate-fade-in-up">
-            <div class="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-2xl glassmorphism text-center space-y-6">
-              <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl -z-10"></div>
-              <div class="absolute bottom-0 left-0 w-64 h-64 bg-indigo-500/5 rounded-full blur-3xl -z-10"></div>
-              
-              <div class="mx-auto w-16 h-16 bg-emerald-500/10 rounded-full flex items-center justify-center text-emerald-400 animate-bounce-subtle">
-                <i data-lucide="badge-check" class="w-10 h-10"></i>
-              </div>
+        // RENDER DETAILED REPORT FOR LOCAL DOWNLOAD
+        const diagnostics = getDiagnostics();
 
-              <div class="space-y-2">
+        container.innerHTML = `
+          <div class="space-y-8 animate-fade-in-up">
+            
+            <div class="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-2xl glassmorphism space-y-6">
+              <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl -z-10"></div>
+              
+              <div class="text-center space-y-2">
+                <div class="mx-auto w-16 h-16 bg-emerald-500/10 rounded-full flex items-center justify-center text-emerald-400 animate-bounce-subtle mb-4">
+                  <i data-lucide="award" class="w-10 h-10"></i>
+                </div>
                 <h2 class="text-2xl sm:text-3xl font-display font-extrabold text-white">
-                  ¡Respuestas Guardadas con Éxito!
+                  Autoevaluación Completada
                 </h2>
                 <p class="text-slate-400 text-sm max-w-lg mx-auto">
-                  Tu participación ha sido enviada de forma totalmente anónima al termómetro del aula. Aquí tienes tu huella de conocimiento previa al debate.
+                  Tu termómetro técnico personal está listo. Introduce tu nombre abajo para activar el botón de descarga del PDF de entrega.
                 </p>
               </div>
 
-              <!-- Visual Thermometer Bar representing proportions -->
-              <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800/80 space-y-4">
-                <h4 class="text-xs font-semibold uppercase text-slate-400 tracking-wider">Tu Distribución de Conocimiento</h4>
-                <div class="h-6 w-full rounded-full bg-slate-900 overflow-hidden flex border border-slate-800">
-                  ${stats.pctA > 0 ? `
-                    <div 
-                      style="width: ${stats.pctA}%" 
-                      class="bg-gradient-to-r from-rose-600 to-rose-500 h-full flex items-center justify-center text-[10px] font-black text-white"
-                      title="Opción A: ${stats.pctA}%"
-                    >
-                      ${stats.pctA}%
-                    </div>
-                  ` : ''}
-                  ${stats.pctB > 0 ? `
-                    <div 
-                      style="width: ${stats.pctB}%" 
-                      class="bg-gradient-to-r from-amber-500 to-amber-400 h-full flex items-center justify-center text-[10px] font-black text-slate-950"
-                      title="Opción B: ${stats.pctB}%"
-                    >
-                      ${stats.pctB}%
-                    </div>
-                  ` : ''}
-                  ${stats.pctC > 0 ? `
-                    <div 
-                      style="width: ${stats.pctC}%" 
-                      class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full flex items-center justify-center text-[10px] font-black text-slate-950"
-                      title="Opción C: ${stats.pctC}%"
-                    >
-                      ${stats.pctC}%
-                    </div>
-                  ` : ''}
+              <!-- Input Name Segment (Anónimo removido, campo obligatorio para la entrega directa) -->
+              <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800/80 space-y-4 relative">
+                <label class="block text-xs font-bold text-slate-300 uppercase tracking-widest">
+                  1. Introduce tu nombre completo para el reporte:
+                </label>
+                <div class="relative">
+                  <input 
+                    type="text" 
+                    id="student-name-input" 
+                    value="${state.studentName}"
+                    oninput="updateStudentName(this.value)"
+                    placeholder="Escribe tu Nombre y Apellido..."
+                    class="w-full bg-slate-900 border ${state.nameError ? 'border-rose-500' : 'border-slate-700/80'} rounded-xl px-4 py-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all text-sm font-semibold"
+                  />
                 </div>
-
-                <!-- Legends descriptions -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 text-xs">
-                  <div class="flex items-center gap-2 justify-center">
-                    <span class="w-3 h-3 rounded bg-rose-500"></span>
-                    <span class="text-slate-300">A: No sabía que existía (${stats.counts.A})</span>
-                  </div>
-                  <div class="flex items-center gap-2 justify-center">
-                    <span class="w-3 h-3 rounded bg-amber-500"></span>
-                    <span class="text-slate-300">B: Sabía que existía, no qué era (${stats.counts.B})</span>
-                  </div>
-                  <div class="flex items-center gap-2 justify-center">
-                    <span class="w-3 h-3 rounded bg-emerald-500"></span>
-                    <span class="text-slate-300">C: Lo sabía y lo he usado (${stats.counts.C})</span>
-                  </div>
-                </div>
+                <!-- Mensaje de Validación Visual Integrado (Evita el uso de alert()) -->
+                <p id="name-warning-label" class="text-xs text-rose-500 font-semibold flex items-center gap-1.5 hidden">
+                  <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+                  Es obligatorio escribir tu nombre completo para habilitar la descarga del PDF.
+                </p>
               </div>
 
               <!-- Diagnostic Archetype Card -->
-              <div class="p-6 rounded-2xl bg-gradient-to-br ${stats.archetype.color} text-slate-950 text-left space-y-2">
-                <span class="inline-block bg-white/35 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">
-                  ${stats.archetype.badge}
+              <div class="p-6 rounded-2xl bg-gradient-to-br ${diagnostics.archetype.color} text-slate-950 space-y-2">
+                <span class="inline-block bg-white/30 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">
+                  ${diagnostics.archetype.badge}
                 </span>
-                <h3 class="font-display font-black text-xl">${stats.archetype.title}</h3>
+                <h3 class="font-display font-black text-xl">${diagnostics.archetype.title}</h3>
                 <p class="text-slate-900 text-sm font-medium leading-relaxed">
-                  ${stats.archetype.desc}
+                  ${diagnostics.archetype.desc}
                 </p>
               </div>
 
-              <!-- Action button bars -->
+              <!-- Visual proportions diagram -->
+              <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-800/80 space-y-3">
+                <h4 class="text-xs font-semibold uppercase text-slate-400 tracking-wider">Balance de tu termómetro</h4>
+                <div class="h-6 w-full rounded-md bg-slate-900 overflow-hidden flex border border-slate-800">
+                  ${diagnostics.pctA > 0 ? `<div style="width: ${diagnostics.pctA}%" class="bg-rose-500 h-full flex items-center justify-center text-[10px] font-bold text-white">${diagnostics.pctA}%</div>` : ''}
+                  ${diagnostics.pctB > 0 ? `<div style="width: ${diagnostics.pctB}%" class="bg-amber-500 h-full flex items-center justify-center text-[10px] font-bold text-slate-950">${diagnostics.pctB}%</div>` : ''}
+                  ${diagnostics.pctC > 0 ? `<div style="width: ${diagnostics.pctC}%" class="bg-emerald-500 h-full flex items-center justify-center text-[10px] font-bold text-white">${diagnostics.pctC}%</div>` : ''}
+                </div>
+                <div class="flex flex-col sm:flex-row justify-between text-xs text-slate-400 gap-2">
+                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-rose-500"></span>🔴 No sabía que existía: ${diagnostics.counts.A}</span>
+                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-amber-500"></span>🟡 No sabía en qué consistía: ${diagnostics.counts.B}</span>
+                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-emerald-500"></span>🟢 Lo he usado: ${diagnostics.counts.C}</span>
+                </div>
+              </div>
+
+              <!-- Printable action steps -->
               <div class="flex flex-col sm:flex-row gap-3 pt-2">
                 <button
-                  onclick="copyResults()"
-                  class="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm transition-all"
+                  onclick="downloadPDF()"
+                  class="flex-1 flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold text-sm transition-all shadow-lg shadow-indigo-500/20 uppercase tracking-wider"
                 >
-                  <i data-lucide="${state.copyStatus ? 'check' : 'copy'}" class="${state.copyStatus ? 'text-emerald-400 animate-bounce' : ''}"></i>
-                  <span>${state.copyStatus ? '¡Resultados Copiados!' : 'Copiar Resultados'}</span>
+                  <i data-lucide="file-text" class="w-4 h-4"></i>
+                  <span>Generar & Descargar PDF</span>
                 </button>
                 <button
-                  onclick="resetStudent()"
-                  class="flex-shrink-0 flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-slate-800 hover:bg-slate-900 text-slate-400 hover:text-white transition-all text-sm"
+                  onclick="startApp()"
+                  class="flex-shrink-0 flex items-center justify-center gap-2 py-3 px-5 rounded-xl border border-slate-800 hover:bg-slate-900 text-slate-400 hover:text-white transition-all text-sm"
                 >
-                  <i data-lucide="rotate-ccw"></i>
-                  <span>Reiniciar Test</span>
+                  <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                  <span>Recomenzar</span>
                 </button>
               </div>
+
             </div>
           </div>
         `;
       }
-    }
 
-    function renderTeacherView() {
-      const macro = getMacroStats();
-      
-      return `
-        <div class="space-y-8 animate-fade-in-up">
-          
-          <!-- Intro & classroom controls header -->
-          <div class="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-2xl glassmorphism custom-gradient-border">
-            <div class="absolute top-0 right-0 w-64 h-64 bg-purple-500/5 rounded-full blur-3xl -z-10"></div>
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div class="space-y-2 max-w-xl">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wider bg-purple-500/10 text-purple-400 uppercase border border-purple-500/20">
-                  📊 Proyección de Resultados de Aula
-                </span>
-                <h2 class="text-2xl font-display font-extrabold text-white">Resultados Agregados (Semaforización Anónima)</h2>
-                <p class="text-slate-300 text-sm leading-relaxed">
-                  Proyecta esta vista ante la clase. El gráfico muestra la distribución acumulada del conocimiento del grupo en tiempo real. **Ningún nombre es mostrado**, garantizando un entorno de confianza.
-                </p>
-              </div>
-
-              <!-- Live Database status or local simulator slider -->
-              ${!state.firebaseConnected ? `
-                <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 flex items-center gap-4 flex-wrap">
-                  <div class="space-y-1">
-                    <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">Alumnos (Demo)</label>
-                    <div class="flex items-center gap-2">
-                      <input 
-                        type="range" 
-                        min="5" 
-                        max="60" 
-                        value="${state.simulationSize}" 
-                        oninput="handleRangeChange(this.value)"
-                        class="accent-indigo-500 cursor-pointer h-1 bg-slate-800 rounded-lg appearance-none"
-                      />
-                      <span class="text-sm font-bold text-indigo-400">${state.simulationSize}</span>
-                    </div>
-                  </div>
-                  <button 
-                    onclick="regenerateTeacherData()"
-                    class="p-2 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 rounded-lg text-xs font-bold transition-all border border-indigo-500/20"
-                    title="Regenerar datos"
-                  >
-                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-                  </button>
-                </div>
-              ` : `
-                <div class="p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-center">
-                  <span class="block text-xs font-semibold text-slate-400 uppercase tracking-wide">Respuestas Recibidas</span>
-                  <span class="text-3xl font-display font-black text-emerald-400">${macro.total}</span>
-                  <span class="block text-[10px] text-slate-500 mt-1">Conectado en vivo</span>
-                </div>
-              `}
-            </div>
-          </div>
-
-          <!-- Summary cards with general averages of choices -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="bg-slate-900/40 border border-rose-900/30 p-5 rounded-2xl flex items-center justify-between glassmorphism">
-              <div class="space-y-1">
-                <span class="text-xs font-bold text-rose-400 uppercase tracking-wider">🔴 Opción A (Promedio)</span>
-                <h3 class="text-3xl font-display font-black text-white">${macro.pctA}%</h3>
-                <p class="text-xs text-slate-400">No sabían que existía</p>
-              </div>
-              <div class="w-12 h-12 bg-rose-500/15 rounded-xl flex items-center justify-center text-rose-400">
-                <i data-lucide="eye-off" class="w-6 h-6"></i>
-              </div>
-            </div>
-
-            <div class="bg-slate-900/40 border border-amber-950/35 p-5 rounded-2xl flex items-center justify-between glassmorphism">
-              <div class="space-y-1">
-                <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">🟡 Opción B (Promedio)</span>
-                <h3 class="text-3xl font-display font-black text-white">${macro.pctB}%</h3>
-                <p class="text-xs text-slate-400">Sabían que existía, pero no qué era</p>
-              </div>
-              <div class="w-12 h-12 bg-amber-500/15 rounded-xl flex items-center justify-center text-amber-400">
-                <i data-lucide="help-circle" class="w-6 h-6"></i>
-              </div>
-            </div>
-
-            <div class="bg-slate-900/40 border border-emerald-950/35 p-5 rounded-2xl flex items-center justify-between glassmorphism">
-              <div class="space-y-1">
-                <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">🟢 Opción C (Promedio)</span>
-                <h3 class="text-3xl font-display font-black text-white">${macro.pctC}%</h3>
-                <p class="text-xs text-slate-400">Sabían de su existencia y la usaron</p>
-              </div>
-              <div class="w-12 h-12 bg-emerald-500/15 rounded-xl flex items-center justify-center text-emerald-400">
-                <i data-lucide="award" class="w-6 h-6"></i>
-              </div>
-            </div>
-          </div>
-
-          <!-- Concept distributions details and graphs -->
-          <div class="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xl glassmorphism">
-            <h3 class="text-lg font-display font-extrabold text-white flex items-center gap-2">
-              <i data-lucide="bar-chart-3" class="w-5 h-5 text-indigo-400"></i>
-              Semaforización por Concepto Tecnológico (Muestra del Aula)
-            </h3>
-
-            <div class="space-y-6">
-              ${CONCEPTS.map((concept, index) => {
-                const votes = getConceptVotes(concept.id);
-                const totalVotes = votes.A + votes.B + votes.C;
-                const pctA = Math.round((votes.A / totalVotes) * 100) || 0;
-                const pctB = Math.round((votes.B / totalVotes) * 100) || 0;
-                const pctC = Math.round((votes.C / totalVotes) * 100) || 0;
-
-                return `
-                  <div class="p-4 bg-slate-950 rounded-xl border border-slate-800/60 hover:border-slate-800 transition-all space-y-3">
-                    <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-1.5">
-                      <h4 class="font-semibold text-sm sm:text-base text-slate-200">
-                        ${index + 1}. ${concept.title}
-                      </h4>
-                      <div class="flex items-center gap-2.5 text-xs text-slate-400">
-                        <span>🔴 Opción A: ${votes.A} (${pctA}%)</span> • 
-                        <span>🟡 Opción B: ${votes.B} (${pctB}%)</span> • 
-                        <span>🟢 Opción C: ${votes.C} (${pctC}%)</span>
-                      </div>
-                    </div>
-
-                    <!-- Horizontal stacked bar diagram (Semaforización pura) -->
-                    <div class="h-4 w-full rounded-md bg-slate-900 overflow-hidden flex border border-slate-800/40">
-                      ${pctA > 0 ? `<div style="width: ${pctA}%" class="bg-rose-500 transition-all duration-500" title="A: ${pctA}%"></div>` : ''}
-                      ${pctB > 0 ? `<div style="width: ${pctB}%" class="bg-amber-500 transition-all duration-500" title="B: ${pctB}%"></div>` : ''}
-                      ${pctC > 0 ? `<div style="width: ${pctC}%" class="bg-emerald-500 transition-all duration-500" title="C: ${pctC}%"></div>` : ''}
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-
-          <!-- Highlight teacher prompt closure quote -->
-          <div class="p-6 sm:p-8 bg-gradient-to-r from-indigo-900/80 via-purple-900/60 to-slate-900 rounded-3xl border-2 border-indigo-500/30 relative overflow-hidden shadow-2xl glassmorphism">
-            <div class="absolute top-0 right-0 p-4 opacity-10">
-              <i data-lucide="quote" class="w-32 h-32 text-indigo-400"></i>
-            </div>
-            <div class="relative space-y-4 max-w-3xl">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wider bg-white/10 text-indigo-200 uppercase">
-                💡 Consejo de Cierre para la Transición al Debate
-              </span>
-              <h3 class="text-xl sm:text-2xl font-display font-bold text-white leading-snug">
-                Proyecta esto antes de abrir Brisk:
-              </h3>
-              <p class="text-indigo-100 text-base sm:text-lg italic font-medium leading-relaxed pl-4 border-l-4 border-amber-400">
-                "Colegas, si la mayoría se encuentra en el color amarillo o rojo en herramientas como la Webquest o la Web 1.0, presten mucha atención en el debate de Brisk, porque ahí descubriremos que dominar el pasado es el único camino real para no dejarse engañar por el brillo de las tecnologías del presente. ¡Entremos a Brisk Boost!"
-              </p>
-              <div class="pt-2">
-                <button 
-                  onclick="showCustomAlert('¡Llamado de atención de Brisk enviado al proyector virtual de la clase!')"
-                  class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold rounded-xl text-xs sm:text-sm tracking-wide transition-all shadow-lg shadow-amber-500/20 uppercase"
-                >
-                  ⚡ ¡Destacar mensaje e iniciar Brisk Boost!
-                </button>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      `;
-    }
-
-    // Modal render helper
-    function renderAlertModal() {
-      const oldModal = document.getElementById('custom-alert-modal');
-      if (oldModal) oldModal.remove();
-
-      if (!state.customAlertMessage) return;
-
-      const modalHTML = `
-        <div id="custom-alert-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm transition-opacity duration-300">
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl relative animate-fade-in-up">
-            <div class="flex items-start gap-4">
-              <div class="p-3 bg-indigo-500/10 rounded-xl text-indigo-400">
-                <i data-lucide="info" class="w-6 h-6"></i>
-              </div>
-              <div class="space-y-2">
-                <h3 class="text-lg font-display font-bold text-white">Mensaje del Termómetro</h3>
-                <p class="text-slate-300 text-sm leading-relaxed">${state.customAlertMessage}</p>
-              </div>
-            </div>
-            <div class="mt-6 flex justify-end">
-              <button 
-                onclick="closeCustomAlert()" 
-                class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all shadow-lg shadow-indigo-500/10"
-              >
-                Entendido
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
-      document.body.insertAdjacentHTML('beforeend', modalHTML);
       if (window.lucide) {
         window.lucide.createIcons();
       }
     }
 
-    // Binding functions directly to global window object so inline HTML onclicks run seamlessly
-    window.setViewMode = setViewMode;
-    window.selectOption = selectOption;
-    window.prevQuestion = prevQuestion;
-    window.nextQuestion = nextQuestion;
-    window.submitStudent = submitStudent;
-    window.resetStudent = resetStudent;
-    window.copyResults = copyResults;
-    window.handleRangeChange = handleRangeChange;
-    window.regenerateTeacherData = regenerateTeacherData;
-    window.showCustomAlert = showCustomAlert;
-    window.closeCustomAlert = closeCustomAlert;
-
-    // Run initialization on load
-    window.onload = async function () {
-      await initFirebase();
-      render();
+    // Start on boot
+    window.onload = function() {
+      startApp();
     };
   </script>
 
